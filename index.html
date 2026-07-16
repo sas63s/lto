@@ -236,6 +236,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .stop[data-cat="culture"] { --cat:var(--vice);   --cat-bg:rgba(168,85,247,.12); }
 .stop[data-cat="match"]   { --cat:#7DD3A0;       --cat-bg:rgba(125,211,160,.12); }
 .stop[data-cat="night"]   { --cat:var(--vice);   --cat-bg:rgba(168,85,247,.12); }
+.stop[data-cat="people"]  { --cat:#7DD3A0;       --cat-bg:rgba(125,211,160,.12); }
 
 /* Done + current + past states */
 .stop.is-done .card{ opacity:.44; }
@@ -294,6 +295,7 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   background:rgba(255,179,71,.08); border:1px solid rgba(255,179,71,.24); color:#F0D9B0;
 }
 .alert.critical{ background:rgba(255,95,162,.09); border-color:rgba(255,95,162,.3); color:#FFC9DE; }
+.alert.confirm{ background:rgba(110,168,254,.08); border-color:rgba(110,168,254,.3); color:#C5DDFF; }
 .alert .ico{ flex:none; font-size:13px; line-height:1.35; }
 .alert b{ display:block; color:#fff; font-weight:660; margin-bottom:2px; letter-spacing:-.005em; }
 
@@ -1108,6 +1110,77 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 }
 .confirm-in:focus{ outline:none; border-color:#FF6B6B; }
 
+/* ---- Settlement ---- */
+.settle{
+  margin:14px 20px 0; padding:18px; border-radius:var(--r-lg);
+  background:linear-gradient(150deg, rgba(34,211,238,.1), rgba(255,95,162,.06));
+  border:1px solid var(--hairline-2); text-align:center;
+}
+.settle .l{ font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-weight:700; }
+.settle .v{ font-size:34px; font-weight:700; letter-spacing:-.03em; margin-top:8px; line-height:1; }
+.settle .v.owed{ color:var(--aqua); }
+.settle .v.owe{ color:var(--sunset); }
+.settle .w{ font-size:13px; color:var(--muted); margin-top:9px; }
+.settle .split{ display:flex; gap:10px; margin-top:16px; }
+.settle .split div{ flex:1; padding:11px; border-radius:var(--r-sm); background:rgba(0,0,0,.22); }
+.settle .split .n{ font-size:16px; font-weight:660; letter-spacing:-.02em; }
+.settle .split .t{ font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:700; margin-top:3px; }
+
+/* Pending / unconfirmed money */
+.pend{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; gap:12px; font-size:13.5px; }
+.pend + .pend{ border-top:1px solid var(--hairline); }
+.pend .d{ font-size:11.5px; color:var(--faint); margin-top:2px; line-height:1.4; }
+.pend .s{
+  font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+  padding:4px 8px; border-radius:5px; flex:none; white-space:nowrap;
+}
+.s.needed{ background:rgba(255,95,162,.14); color:#FFA9CD; }
+.s.confirm{ background:rgba(110,168,254,.14); color:#A9CBFF; }
+.s.est{ background:rgba(255,179,71,.13); color:#F0C888; }
+.flagline{
+  margin-top:9px; padding:9px 11px; border-radius:8px; font-size:11.5px; line-height:1.5;
+  background:rgba(255,179,71,.08); border:1px solid rgba(255,179,71,.22); color:#E8CFA6;
+}
+
+/* Outfit + packing */
+.fitcard{
+  margin:14px 20px 0; padding:16px; border-radius:var(--r-lg);
+  background:var(--surface); border:1px solid var(--hairline);
+}
+.fitcard .l{ font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--faint); font-weight:700; margin-bottom:11px; }
+.fitlist{ display:flex; flex-wrap:wrap; gap:6px; }
+.fitlist span{
+  font-size:12.5px; font-weight:560; padding:7px 11px; border-radius:8px;
+  background:rgba(255,255,255,.05); color:#C9C9D4;
+}
+.fitcard .fn{ font-size:12.5px; color:var(--muted); margin-top:11px; line-height:1.55; font-style:italic; font-family:var(--serif); }
+.pack{ display:grid; grid-template-columns:1fr 1fr; gap:2px 12px; margin-top:4px; }
+.pk{ display:flex; align-items:center; gap:9px; padding:8px 0; text-align:left; font-size:12.5px; }
+.pk .b{
+  width:18px; height:18px; border-radius:5px; flex:none; border:1.5px solid var(--hairline-2);
+  display:grid; place-items:center; transition:all .18s var(--ease);
+}
+.pk .b svg{ width:9px; height:9px; opacity:0; }
+.pk.on{ opacity:.4; } .pk.on .b{ background:var(--aqua); border-color:var(--aqua); }
+.pk.on .b svg{ opacity:1; } .pk.on span{ text-decoration:line-through; }
+
+/* Split picker */
+.splitpick{ display:grid; grid-template-columns:repeat(2,1fr); gap:7px; }
+.spb{
+  padding:11px 8px; border-radius:var(--r-sm); text-align:left; font-size:12.5px; font-weight:600;
+  background:rgba(255,255,255,.035); border:1px solid transparent; color:var(--muted);
+  transition:all .16s var(--ease);
+}
+.spb i{ display:block; font-style:normal; font-size:10px; color:var(--faint); margin-top:2px; font-weight:400; }
+.spb[aria-pressed="true"]{ background:rgba(34,211,238,.12); border-color:var(--aqua); color:var(--sand); }
+.payer{ display:flex; gap:7px; }
+.payer button{
+  flex:1; padding:12px; border-radius:var(--r-sm); font-size:13.5px; font-weight:640;
+  background:rgba(255,255,255,.035); border:1px solid transparent; color:var(--muted);
+  transition:all .16s var(--ease);
+}
+.payer button[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:#0A0A0F; }
+
 /* Toast */
 .toast{
   position:fixed; left:50%; bottom:calc(var(--tabbar-h) + var(--safe-bottom) + 16px);
@@ -1146,15 +1219,41 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 const TRIP = { year:2026, month:6 /* 0-indexed: July */, startDay:16, endDay:20 };
 
+/* Two travelers now. `me` is always Sahil; ids are used as ledger keys. */
+const TRAVELERS = { me:{ id:'me', name:'Sahil', short:'Me' }, jai:{ id:'jai', name:'Jai', short:'Jai' } };
+
+/* The base. Downtown, which changes almost every drive time on the trip. */
+const BASE = { label:'The Airbnb', addr:'225 N Miami Ave, Miami, FL 33128' };
+
 const BUDGET = {
-  prepaid: [
-    { label:'Expedia package', detail:'Flight + 4 nights + boat tour', amount:714.14 },
-    { label:'SIXT — BMW X3',   detail:'4-day rental',                  amount:241.95 },
-    { label:'Patina Collective', detail:'Private collection tour',     amount: 55.96 },
+  /* Known to exist, amount still unknown. Never invented. */
+  pending: [
+    { label:'AAA membership', detail:'Roadside assistance', status:'needed' },
+    { label:'Rental insurance', detail:'SIXT counter add-on \u2014 decide before you\u2019re at the desk', status:'confirm' },
+    { label:'SIXT toll transponder', detail:'Daily fee + tolls. MIA\u2192FLL\u2192downtown crosses several.', status:'est' },
+    { label:'Airbnb parking', detail:'Downtown. Included, or a garage?', status:'needed' },
+    { label:'Patina \u2014 Jai\u2019s admission', detail:'He\u2019s going. Did he buy his own, like the boat?', status:'confirm' },
   ],
   onGround: 600,
   dailyCap: 150,
 };
+
+/* Money already committed, seeded once as real expense rows so the ledger can
+   see it. Editable and deletable like anything else — the seed only runs on a
+   store that has never seen it. */
+const SEED_VERSION = 1;
+const SEED = [
+  { id:'s-expedia', ts:1, amount:714.14, cat:'flights', card:'csp', date:'2026-07-09',
+    note:'Expedia package \u2014 flight + boat tour', payer:'me', split:'mine', prepaid:true },
+  { id:'s-refund',  ts:2, amount:-200,   cat:'airbnb',  card:'csp', date:'2026-07-09',
+    note:'Triangle Suites refund', payer:'me', split:'mine', prepaid:true },
+  { id:'s-airbnb',  ts:3, amount:883.89, cat:'airbnb',  card:'csp', date:'2026-07-09',
+    note:'Airbnb \u2014 225 N Miami Ave', payer:'me', split:'equal', prepaid:true },
+  { id:'s-sixt',    ts:4, amount:241.95, cat:'rental',  card:'csp', date:'2026-07-09',
+    note:'SIXT \u2014 BMW X3, 4 days', payer:'me', split:'mine', prepaid:true },
+  { id:'s-patina',  ts:5, amount:55.96,  cat:'misc',    card:'csp', date:'2026-07-09',
+    note:'Patina Collective \u2014 my admission', payer:'me', split:'mine', prepaid:true },
+];
 
 /* The seven cards, in the order you'd actually reach for them.
    `hue` is the chip color so you recognize it by sight, not by reading. */
@@ -1169,19 +1268,22 @@ const CARDS = [
 ];
 const CARD = id => CARDS.find(c => c.id === id) || CARDS[0];
 
-/* Twelve categories. `pre` is the card the sheet reaches for first. */
+/* Categories, per the new spec. `pre` is the card the sheet reaches for first. */
 const CATS = [
-  { id:'flight',    name:'Flight',    e:'\u2708\uFE0F', c:'#22D3EE' },
-  { id:'rental',    name:'Rental',    e:'\uD83D\uDE99', c:'#FFB347' },
-  { id:'hotel',     name:'Hotel',     e:'\uD83C\uDFE8', c:'#9FB4C7' },
+  { id:'flights',   name:'Flights',   e:'\u2708\uFE0F', c:'#22D3EE' },
+  { id:'airbnb',    name:'Airbnb',    e:'\uD83C\uDFE0', c:'#9FB4C7' },
+  { id:'rental',    name:'Rental Car',e:'\uD83D\uDE99', c:'#FFB347' },
+  { id:'insurance', name:'Insurance', e:'\uD83D\uDEE1\uFE0F', c:'#6EA8FE' },
+  { id:'aaa',       name:'AAA',       e:'\uD83D\uDD27', c:'#7DD3A0' },
+  { id:'gas',       name:'Gas',       e:'\u26FD', c:'#7DD3A0' },
+  { id:'tolls',     name:'Tolls',     e:'\uD83D\uDEE3\uFE0F', c:'#C4A484' },
+  { id:'parking',   name:'Parking',   e:'\uD83C\uDD7F\uFE0F', c:'#6EA8FE' },
+  { id:'boat',      name:'Boat Tour', e:'\u26F5', c:'#22D3EE' },
   { id:'food',      name:'Food',      e:'\uD83C\uDF7D\uFE0F', c:'#FF8C5A', pre:'csp' },
   { id:'coffee',    name:'Coffee',    e:'\u2615', c:'#C4A484', pre:'csp' },
-  { id:'gas',       name:'Gas',       e:'\u26FD', c:'#7DD3A0' },
-  { id:'parking',   name:'Parking',   e:'\uD83C\uDD7F\uFE0F', c:'#6EA8FE' },
-  { id:'shopping',  name:'Shopping',  e:'\uD83D\uDECD\uFE0F', c:'#FF5FA2' },
-  { id:'activities',name:'Activities',e:'\uD83C\uDFAB', c:'#22D3EE' },
   { id:'nightlife', name:'Nightlife', e:'\uD83C\uDF78', c:'#A855F7', pre:'csp' },
-  { id:'emergency', name:'Emergency', e:'\uD83D\uDEA8', c:'#FF6B6B' },
+  { id:'cover',     name:'Club Cover',e:'\uD83C\uDFAB', c:'#A855F7', pre:'csp' },
+  { id:'shopping',  name:'Shopping',  e:'\uD83D\uDECD\uFE0F', c:'#FF5FA2' },
   { id:'misc',      name:'Misc',      e:'\u2728', c:'#8A8A99' },
 ];
 const CAT = id => CATS.find(c => c.id === id) || CATS.at(-1);
@@ -1257,164 +1359,221 @@ const MIAMI = { lat:25.7617, lng:-80.1918 };
 */
 const DAYS = [
 {
-  day:16, dow:'Thu', title:'Arrival & Water', sub:'Wheels down, boat out.',
+  day:16, dow:'Thu', title:'Two Airports', sub:'The hardest logistics day of the trip.',
+  outfit:{ fit:['Black jeans','Tan scuba tee','Chelsea boots'],
+           note:'Black-and-white striped beach shirt in the bag \u2014 change into it for the boat and dinner.' },
   stops:[
-    { t:'10:02', title:'Frontier 2676 · DFW → MIA', where:'Dallas/Fort Worth International', cat:'flight',
+    { t:'10:02', title:'Frontier 2676 \u00B7 DFW \u2192 MIA', where:'Dallas/Fort Worth International', cat:'flight',
       alert:{ level:'warn', title:'Carry-on is paid. Prove it at the gate.',
-        body:'Frontier gate agents check the sizer and charge on the spot if it doesn\u2019t drop in \u2014 24 \u00D7 16 \u00D7 10 in, 35 lb. Have the paid-bag line of your boarding pass ready before you walk up.' },
-      note:'Board with it, don\u2019t let them gate-check it. Nothing you need in Miami goes in the belly of a Frontier plane.' },
+        body:'Frontier works the sizer \u2014 24 \u00D7 16 \u00D7 10 in, 35 lb. Have the paid-bag line of your boarding pass up before you walk over.' },
+      note:'Lands ~2:00 PM. Text Jai your real landing time the second you\u2019re on the ground.' },
 
-    { t:'14:00', approx:true, title:'Pick up the X3', where:'SIXT · 3900 NW 25th St, Miami', cat:'rental',
+    { t:'14:20', approx:true, title:'MIA Mover to the Rental Center', where:'Miami International \u00B7 3rd floor, Concourse E', cat:'drive',
+      leg:'Deplane, walk, train \u2014 20 min', legEst:true,
+      note:'The Rental Car Center is a separate building. The train is free and runs every few minutes.' },
+
+    { t:'14:40', approx:true, title:'SIXT counter', where:'3900 NW 25th St, Miami', cat:'rental',
       nav:'SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142',
       alert:{ level:'critical', title:'Walkaround video before you drive off',
-        body:'Every panel, both bumpers, all four wheels, windshield, roof, interior. Say the date out loud. This is the single highest-leverage 90 seconds of the trip.' },
-      note:'Decline the fuel prepay. Photograph the odometer and the fuel gauge.' },
+        body:'Every panel, both bumpers, four wheels, windshield, roof, interior. Say the date out loud. Then photograph the odometer and the fuel gauge. Ninety seconds, and it is the highest-leverage ninety seconds of the trip.' },
+      note:'Budget <em>40 minutes</em>, not fifteen. SIXT runs a line and an upsell pitch. Decline the fuel prepay. Say yes or no to insurance <em>before</em> you\u2019re at the counter so you\u2019re not deciding on the spot.' },
 
-    { t:'14:45', approx:true, title:'Drop bags', where:'Triangle Suites · 9751 W Okeechobee Rd, Hialeah', cat:'stay',
-      leg:'15–20 min from SIXT', legEst:true,
-      nav:'9751 W Okeechobee Rd, Hialeah, FL 33016' },
+    { t:'15:15', approx:true, title:'Roll out \u2014 MIA \u2192 FLL', where:'826 \u2192 I-95 N \u2192 595 E \u00B7 26 mi', cat:'drive',
+      nav:'Fort Lauderdale-Hollywood International Airport Arrivals, 100 Terminal Dr, Fort Lauderdale, FL 33315',
+      leg:'45\u201360 min \u00B7 Thursday afternoon', legEst:true,
+      alert:{ level:'warn', title:'The transponder question',
+        body:'This run crosses tolls. SIXT charges a daily fee for their pass on top of the tolls themselves. Ask what it costs \u2014 it goes in the tracker as soon as you know.' } },
 
-    { t:'16:15', title:'Roll out to Bayside', where:'Hialeah → Downtown', cat:'drive',
+    { t:'16:15', approx:true, title:'Pick up Jai', where:'FLL \u00B7 Arrivals, lower level', cat:'people',
+      nav:'Fort Lauderdale-Hollywood International Airport Arrivals, 100 Terminal Dr, Fort Lauderdale, FL 33315',
+      alert:{ level:'critical', title:'Jai lands 2:30. You get there ~4:15.',
+        body:'He is waiting roughly an hour and forty-five minutes. Tell him <em>today</em>, not from the road \u2014 tell him to eat at FLL and sit down somewhere. If SIXT runs long, he can Uber to the Airbnb and meet you there; do not turn this into a rush.' },
+      note:'Terminal and airline? Put it in the note below so you\u2019re not circling arrivals.' },
+
+    { t:'16:30', approx:true, title:'FLL \u2192 the Airbnb', where:'225 N Miami Ave \u00B7 I-95 S \u00B7 28 mi', cat:'drive',
+      nav:'225 N Miami Ave, Miami, FL 33128',
+      leg:'55\u201375 min \u00B7 peak southbound', legEst:true,
+      alert:{ level:'warn', title:'This is the worst hour on the worst road.',
+        body:'I-95 southbound at 4:30 Thursday. There is no clever alternative \u2014 the Turnpike is no faster into downtown. It is what it is. The good news: the Airbnb sits right off the highway, so it is not a detour.' } },
+
+    { t:'17:45', approx:true, title:'Check in \u00B7 drop bags \u00B7 change', where:'225 N Miami Ave, Miami, FL 33128', cat:'stay',
+      nav:'225 N Miami Ave, Miami, FL 33128',
+      note:'Striped shirt on. Thirty-five minutes is enough. <em>Confirm where the car goes</em> \u2014 if parking isn\u2019t included, find the garage now, not at midnight.' },
+
+    { t:'18:20', title:'Walk to Bayside', where:'0.6 mi \u00B7 12 minutes on foot', cat:'water',
+      leg:'12 min walk', nav:'Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132',
+      alert:{ level:'warn', title:'Leave the car at the Airbnb.',
+        body:'Bayside parking is $15\u201325, you\u2019ll be drinking at dinner, and Brickell is walkable from here too. The car does not need to move again tonight.' } },
+
+    { t:'18:30', title:'BAYRIDE check-in', where:'Bayside Marketplace \u00B7 behind Victoria\u2019s Secret', cat:'water',
       nav:'Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132',
-      note:'Leave a little early. Rush hour on 826 → 836 is real.' },
+      note:'Booth is <em>behind Victoria\u2019s Secret</em>. Thirty minutes early is right \u2014 it\u2019s a marketplace and the booth takes a minute to find.' },
 
-    { t:'17:30', title:'Bayride boat tour', where:'Bayside Marketplace · 401 Biscayne Blvd', cat:'water',
-      leg:'25–35 min', nav:'Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132',
-      alert:{ level:'warn', title:'Check in at the BAYRIDE booth',
-        body:'It sits behind Victoria\u2019s Secret. Be at the booth by 5:00, not 5:25.' },
-      note:'Sit on the <em>left</em> side leaving the dock \u2014 that\u2019s the skyline and the Star Island run.' },
+    { t:'19:00', title:'Boat tour', where:'Biscayne Bay \u00B7 Bayside Marketplace', cat:'water',
+      note:'Sit on the <em>left</em> leaving the dock \u2014 skyline and the Star Island run. Golden hour opens ~7:40, so you\u2019ll be on the water for it. That is the shot.' },
 
-    { t:'19:00', title:'Dinner & the walk around', where:'Bayside Marketplace', cat:'food',
+    { t:'20:30', approx:true, title:'Dinner', where:'Bayside \u00B7 or walk back toward downtown', cat:'food',
       nav:'Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132' },
 
-    { t:'21:00', title:'Brickell, first night', where:'Brickell City Centre · 701 S Miami Ave', cat:'night',
-      leg:'10–15 min', nav:'Brickell City Centre, 701 S Miami Ave, Miami, FL 33131',
-      note:'Rooftop energy, nothing crazy. You fly again in four days.' },
+    { t:'22:00', approx:true, title:'Brickell \u2014 if you\u2019ve got it', where:'Brickell City Centre \u00B7 1 mi from the Airbnb', cat:'night',
+      leg:'20 min walk \u00B7 6 min ride', nav:'Brickell City Centre, 701 S Miami Ave, Miami, FL 33131',
+      note:'Two airports and 60 miles of driving today. Nobody would blame you. But it\u2019s a mile away and Jai just got here.' },
   ]
 },
 {
-  day:17, dow:'Fri', title:'Jumu\u2019ah & the Collection', sub:'The linen day.',
+  day:17, dow:'Fri', title:'Jumu\u2019ah & the Collection', sub:'The red jacket day.',
+  outfit:{ fit:['Red linen jacket','Black dress shirt','Tan pants','Loafers'],
+           note:'This is the fit of the trip. Patina is the room it was made for.' },
   stops:[
-    { t:'09:30', title:'Joe & The Juice', where:'Brickell City Centre · 701 S Miami Ave', cat:'coffee',
-      nav:'Joe & The Juice, 701 S Miami Ave, Miami, FL 33131',
+    { t:'09:30', title:'Joe & The Juice', where:'Brickell City Centre \u00B7 701 S Miami Ave', cat:'coffee',
+      leg:'6 min from the Airbnb', nav:'Joe & The Juice, 701 S Miami Ave, Miami, FL 33131',
       note:'Tunacado. Coffee or a green juice, not both.' },
 
-    { t:'11:00', title:'The Collins run', where:'Brickell → South Beach → Bal Harbour', cat:'drive',
-      leg:'A 1.5–2 hr loop, taken slowly', legEst:true,
+    { t:'11:00', title:'The Collins run', where:'MacArthur \u2192 South Beach \u2192 Bal Harbour', cat:'drive',
+      leg:'A 1.5\u20132 hr loop, taken slowly', legEst:true,
       nav:'Bal Harbour Shops, 9700 Collins Ave, Bal Harbour, FL 33154',
-      note:'Windows down. This is the drive people fly here for.' },
+      note:'Windows down. From downtown the MacArthur puts you on Ocean Drive in fifteen minutes.' },
 
-    { t:'13:15', title:'Jumu\u2019ah', where:'Islamic Center of Greater Miami · 4305 NW 183rd St', cat:'faith',
-      leg:'35–45 min from Bal Harbour', legEst:true,
+    { t:'13:15', title:'Jumu\u2019ah', where:'Islamic Center of Greater Miami \u00B7 4305 NW 183rd St', cat:'faith',
+      leg:'35\u201345 min from Bal Harbour', legEst:true,
       nav:'Islamic Center of Greater Miami, 4305 NW 183rd St, Miami Gardens, FL 33055',
       alert:{ level:'warn', title:'Leave Bal Harbour by 12:15',
-        body:'Friday midday on I-95 north is the worst traffic you\u2019ll touch all trip. Budget an hour, not forty minutes.' },
-      note:'Alternate: Masjid Miami Gardens, if you\u2019re running behind.' },
+        body:'Friday midday going north is the worst traffic of the week. Budget an hour. Alternate: Masjid Miami Gardens.' } },
 
     { t:'15:00', title:'Patina Collective', where:'4711 N State Rd 7, Tamarac', cat:'cars',
-      leg:'18–25 min straight up 441', nav:'4711 N State Rd 7, Tamarac, FL 33319',
-      note:'Linen pants. Sport coat. Sunglasses. <em>This is the fit day.</em>' },
+      leg:'18\u201325 min straight up 441', nav:'4711 N State Rd 7, Tamarac, FL 33319',
+      alert:{ level:'confirm', title:'Does Jai have an admission?',
+        body:'Your $55.96 covered one. If he\u2019s coming, that\u2019s a second ticket \u2014 sort it before Friday, not at the door.' } },
 
     { t:'18:30', title:'Shahs of Kabob', where:'195 NW 36th St, Miami', cat:'food',
-      leg:'40–50 min on I-95 south', nav:'Shahs of Kabob, 195 NW 36th St, Miami, FL 33127',
-      alert:{ level:'warn', title:'Leave Tamarac by 5:40',
-        body:'You\u2019re crossing the county line at the top of Friday rush. This is the tightest leg on the itinerary \u2014 there is no slack here.' } },
+      leg:'45\u201355 min on I-95 south', nav:'Shahs of Kabob, 195 NW 36th St, Miami, FL 33127',
+      alert:{ level:'critical', title:'Leave Tamarac by 5:35',
+        body:'County line at the top of Friday rush. This is the tightest leg on the whole itinerary and there is no slack in it.' } },
 
-    { t:'20:00', title:'Wynwood', where:'Wynwood Walls · 2516 NW 2nd Ave', cat:'culture',
+    { t:'20:00', title:'Wynwood', where:'Wynwood Walls \u00B7 2516 NW 2nd Ave', cat:'culture',
       leg:'5 min', nav:'Wynwood Walls, 2516 NW 2nd Ave, Miami, FL 33127',
-      note:'The murals close at night but the streets don\u2019t. Bar-hop north on 2nd.' },
+      note:'Murals close at night, the streets don\u2019t. Bar-hop north on 2nd.' },
 
-    { t:'22:30', title:'Nightlife, if you\u2019ve got it', where:'Your call', cat:'night',
+    { t:'22:30', title:'Nightlife', where:'Your call \u00B7 all short rides from the Airbnb', cat:'night',
       opts:[
-        { name:'Sweet Liberty',      hint:'Miami Beach · easy, unpretentious', nav:'Sweet Liberty Drinks & Supply Co, 237 20th St, Miami Beach, FL 33139' },
-        { name:'Blackbird Ordinary', hint:'Brickell · the safe great choice',  nav:'Blackbird Ordinary, 729 SW 1st Ave, Miami, FL 33130' },
-        { name:'Dirty Rabbit',       hint:'Wynwood · already right there',     nav:'The Dirty Rabbit, 151 NW 24th St, Miami, FL 33127' },
-        { name:'E11EVEN',            hint:'24 hrs · a decision, not a stop',   nav:'E11EVEN Miami, 29 NE 11th St, Miami, FL 33132' },
+        { name:'Blackbird Ordinary', hint:'Brickell \u00B7 the safe great choice', nav:'Blackbird Ordinary, 729 SW 1st Ave, Miami, FL 33130' },
+        { name:'Dirty Rabbit', hint:'Wynwood \u00B7 you\u2019re already there', nav:'The Dirty Rabbit, 151 NW 24th St, Miami, FL 33127' },
+        { name:'Sweet Liberty', hint:'Miami Beach \u00B7 unpretentious', nav:'Sweet Liberty Drinks & Supply Co, 237 20th St, Miami Beach, FL 33139' },
+        { name:'E11EVEN', hint:'8 min away \u00B7 a decision, not a stop', nav:'E11EVEN Miami, 29 NE 11th St, Miami, FL 33132' },
       ] },
   ]
 },
 {
   day:18, dow:'Sat', title:'Beach & Bronze', sub:'The city belongs to the World Cup today.',
+  outfit:{ fit:['White beach shirt, worn open','Camel swim shorts'],
+           note:'Night fit is still a blank. Fill it in before Saturday \u2014 tap the day and write it down.' },
   stops:[
-    { t:'08:30', title:'South Beach, early', where:'South Pointe Park · 1 Washington Ave', cat:'beach',
-      leg:'35–45 min', nav:'South Pointe Park, 1 Washington Ave, Miami Beach, FL 33139',
-      note:'Park at South Pointe or between 7th and 13th. Before 10am the sand is yours.' },
+    { t:'08:30', title:'South Beach, early', where:'South Pointe Park \u00B7 1 Washington Ave', cat:'beach',
+      leg:'20\u201330 min over the MacArthur', nav:'South Pointe Park, 1 Washington Ave, Miami Beach, FL 33139',
+      note:'Park at South Pointe or 7th\u201313th. Before 10 the sand is yours.' },
 
     { t:'11:30', title:'Lunch, slow', where:'South Beach', cat:'food' },
 
-    { t:'13:00', title:'Cool off — but not in Hialeah', where:'Read this one', cat:'drive',
-      alert:{ level:'critical', title:'Match day. Your hotel is 15 minutes from the stadium.',
-        body:'The bronze final kicks off at 5:00 PM at Hard Rock Stadium in Miami Gardens. If you drive back to Triangle Suites at 1:00 you\u2019ll be leaving again at 3:30 \u2014 straight into stadium load-in traffic. Stay south. Cool off in Brickell instead and skip the round trip entirely.' } },
+    { t:'13:00', title:'Back downtown to cool off', where:'The Airbnb \u00B7 20\u201330 min', cat:'drive',
+      nav:'225 N Miami Ave, Miami, FL 33128',
+      alert:{ level:'warn', title:'Match day \u2014 and you\u2019re now on the right side of it.',
+        body:'The bronze final is 5:00 PM at Hard Rock in Miami Gardens. Downtown is 16 miles clear of it, and the watch zones are on your doorstep. The old Hialeah plan would have had you driving into stadium traffic twice.' } },
 
-    { t:'15:30', title:'Get to the watch zone', where:'Bayfront Park · 301 Biscayne Blvd', cat:'drive',
-      nav:'Bayfront Park, 301 Biscayne Blvd, Miami, FL 33132',
-      note:'Bayfront and Brickell will both be electric. Doral and Hialeah bring the loudest Latin crowd if you want that instead.' },
+    { t:'16:00', title:'Walk to the watch zone', where:'Bayfront Park \u00B7 301 Biscayne Blvd', cat:'drive',
+      leg:'10 min walk', nav:'Bayfront Park, 301 Biscayne Blvd, Miami, FL 33132',
+      note:'Bayfront and Brickell will both be loud. Pick a bar with the sound on, not just screens.' },
 
-    { t:'17:00', title:'Third-place final', where:'Match 103 · Hard Rock Stadium', cat:'match',
-      note:'Loser of the Arlington semi vs. loser of the Atlanta semi. You\u2019re watching from a bar \u2014 pick one with sound on, not just screens.' },
+    { t:'17:00', title:'Third-place final', where:'Match 103 \u00B7 Hard Rock Stadium', cat:'match',
+      note:'Loser of Arlington vs. loser of Atlanta. You\u2019re watching it from a bar with a crowd, which is the better version anyway.' },
 
-    { t:'20:30', title:'Brickell, properly', where:'Your call', cat:'night',
+    { t:'20:30', title:'Brickell', where:'Your call \u00B7 all walkable', cat:'night',
       opts:[
-        { name:'Blackbird Ordinary', hint:'Start here. Social, low friction.', nav:'Blackbird Ordinary, 729 SW 1st Ave, Miami, FL 33130' },
-        { name:'Rosa Sky',           hint:'Rooftop · dress for it',            nav:'Rosa Sky Rooftop, 145 SE 25th Rd, Miami, FL 33129' },
-        { name:'Medium Cool',        hint:'788 Brickell Plaza · lounge',       nav:'Medium Cool, 788 Brickell Plaza, Miami, FL 33131' },
+        { name:'Blackbird Ordinary', hint:'Start here \u00B7 social, low friction', nav:'Blackbird Ordinary, 729 SW 1st Ave, Miami, FL 33130' },
+        { name:'Rosa Sky', hint:'Rooftop \u00B7 dress for it', nav:'Rosa Sky Rooftop, 145 SE 25th Rd, Miami, FL 33129' },
+        { name:'Medium Cool', hint:'788 Brickell Plaza \u00B7 lounge', nav:'Medium Cool, 788 Brickell Plaza, Miami, FL 33131' },
       ] },
 
-    { t:'00:00', overnight:true, title:'E11EVEN', where:'29 NE 11th St · optional', cat:'night',
+    { t:'00:00', overnight:true, title:'E11EVEN', where:'29 NE 11th St \u00B7 8 min from the Airbnb', cat:'night',
       nav:'E11EVEN Miami, 29 NE 11th St, Miami, FL 33132',
-      note:'Only if you\u2019re still genuinely up. Sunday is a driving day.' },
+      note:'Cover goes in the tracker under Club Cover. Sunday is a driving day \u2014 but it\u2019s the last real night.' },
   ]
 },
 {
-  day:19, dow:'Sun', title:'The Drive', sub:'A whole day with nobody to answer to.',
+  day:19, dow:'Sun', title:'The Drive', sub:'No schedule. No one to answer to.',
+  outfit:{ fit:['Casual'], note:'Whatever feels right. It\u2019s Sunday.' },
   stops:[
-    { t:'09:00', title:'Rickenbacker Causeway', where:'Hotel → Key Biscayne', cat:'drive',
-      leg:'35–50 min', nav:'Rickenbacker Causeway, Miami, FL',
-      note:'Come over the bridge with the skyline in your mirror. Pull off at the first causeway lot.' },
+    { t:'09:00', title:'Rickenbacker Causeway', where:'Downtown \u2192 Key Biscayne', cat:'drive',
+      leg:'15\u201320 min \u00B7 it\u2019s right there now', nav:'Rickenbacker Causeway, Miami, FL',
+      note:'Over the bridge with the skyline in the mirror. Pull off at the first causeway lot.' },
 
     { t:'10:00', title:'Key Biscayne', where:'Bill Baggs Cape Florida State Park', cat:'beach',
       nav:'Bill Baggs Cape Florida State Park, 1200 Crandon Blvd, Key Biscayne, FL 33149',
       note:'$8 at the gate. The lighthouse end is the photo.' },
 
-    { t:'11:30', title:'Coconut Grove', where:'CocoWalk · 3015 Grand Ave', cat:'coffee',
-      leg:'20–25 min', nav:'CocoWalk, 3015 Grand Ave, Miami, FL 33133',
-      note:'Coffee, walk, no agenda. The most livable twenty minutes in Miami.' },
+    { t:'11:30', title:'Coconut Grove', where:'CocoWalk \u00B7 3015 Grand Ave', cat:'coffee',
+      leg:'20\u201325 min', nav:'CocoWalk, 3015 Grand Ave, Miami, FL 33133',
+      note:'Coffee, walk, no agenda.' },
 
-    { t:'13:00', title:'Coral Gables', where:'Miracle Mile → Biltmore → Old Cutler', cat:'drive',
+    { t:'13:00', title:'Coral Gables', where:'Miracle Mile \u2192 Biltmore \u2192 Old Cutler', cat:'drive',
       leg:'10 min', nav:'Miracle Mile, Coral Gables, FL 33134',
-      note:'Then <em>Biltmore Hotel, 1200 Anastasia Ave</em>, then Old Cutler Road under the banyans. The banyans are the point.' },
+      note:'Then <em>Biltmore Hotel, 1200 Anastasia Ave</em>, then Old Cutler under the banyans. The banyans are the point.' },
 
-    { t:'15:00', title:'Bal Harbour & Sunny Isles', where:'Bal Harbour Shops · 9700 Collins Ave', cat:'cars',
-      leg:'45–60 min, traffic depending', nav:'Bal Harbour Shops, 9700 Collins Ave, Bal Harbour, FL 33154',
-      note:'Sunday afternoon on Collins. Valet stand at the Shops, then north to Sunny Isles. <em>Bring the good camera.</em>' },
+    { t:'15:00', title:'Bal Harbour & Sunny Isles', where:'9700 Collins Ave', cat:'cars',
+      leg:'30\u201345 min', nav:'Bal Harbour Shops, 9700 Collins Ave, Bal Harbour, FL 33154',
+      note:'Sunday on Collins. Valet stand at the Shops, then north. <em>Bring the good camera.</em>' },
 
     { t:'18:30', title:'Last dinner', where:'Your call', cat:'food',
       opts:[
-        { name:'Shahs of Kabob',   hint:'Again. No shame in it.',        nav:'Shahs of Kabob, 195 NW 36th St, Miami, FL 33127' },
-        { name:'Something Brickell', hint:'End it somewhere nice',       nav:'restaurants Brickell, Miami, FL' },
-        { name:'Cuban, Calle Ocho', hint:'Non-halal · the local answer', nav:'Calle Ocho, Little Havana, Miami, FL' },
+        { name:'Shahs of Kabob', hint:'Again. No shame in it.', nav:'Shahs of Kabob, 195 NW 36th St, Miami, FL 33127' },
+        { name:'Something Brickell', hint:'End it somewhere nice \u00B7 walkable', nav:'restaurants Brickell, Miami, FL' },
+        { name:'Cuban, Calle Ocho', hint:'Non-halal \u00B7 the local answer', nav:'Calle Ocho, Little Havana, Miami, FL' },
       ] },
 
-    { t:'21:00', title:'Pack. Sleep.', where:'Triangle Suites', cat:'stay',
-      alert:{ level:'critical', title:'Alarm: 3:30 AM',
-        body:'Set two. Charge everything tonight \u2014 phone, watch, camera, battery bank. Fuel the X3 before you sleep so you\u2019re not hunting a gas station at 4 AM.' } },
+    { t:'21:00', title:'Fuel up, pack, sleep', where:'225 N Miami Ave, Miami, FL 33128', cat:'stay',
+      alert:{ level:'critical', title:'Alarm: 3:45 AM \u00B7 set two',
+        body:'Fill the tank tonight \u2014 there is no hunting a gas station at 4 AM. Charge everything: phone, watch, camera, bank. Settle up with Jai while you both remember what you spent.' } },
   ]
 },
 {
-  day:20, dow:'Mon', title:'Wheels Up', sub:'Brutal. Worth it.',
+  day:20, dow:'Mon', title:'Wheels Up', sub:'Downtown buys you thirty extra minutes of sleep.',
+  outfit:{ fit:['Whatever is clean'], note:'It\u2019s 4 AM. Nobody is looking.' },
   stops:[
-    { t:'03:45', title:'Leave the hotel', where:'Triangle Suites → MIA', cat:'drive',
-      leg:'15–25 min at that hour', nav:'SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142' },
+    { t:'04:00', title:'Leave the Airbnb', where:'225 N Miami Ave \u2192 MIA', cat:'drive',
+      leg:'15\u201320 min at that hour', nav:'SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142',
+      note:'Eight miles. From Hialeah this was a 3:45 wake-up \u2014 downtown gives it back.' },
 
-    { t:'04:45', title:'Return the X3', where:'SIXT · 3900 NW 25th St', cat:'rental',
+    { t:'04:30', title:'Return the X3', where:'SIXT \u00B7 3900 NW 25th St', cat:'rental',
       nav:'SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142',
       alert:{ level:'critical', title:'The return video is not optional',
-        body:'Full walkaround, narrated, before you hand over keys. Then: photo the odometer, photo the fuel gauge, photo the gas receipt, sweep under both front seats, check the trunk, check the charge port. Sunglasses are always in the door pocket.' } },
+        body:'Full walkaround, narrated, before the keys leave your hand. Then: odometer, fuel gauge, gas receipt, under both front seats, trunk, door pockets. Open the full checklist in Settings \u2014 it\u2019s twelve items and your brain will not work at this hour.' } },
 
-    { t:'06:50', title:'Frontier 2135 · MIA → DFW', where:'Miami International', cat:'flight',
-      note:'Carry-on again \u2014 same sizer, same 35 lb. Whatever you bought in Wynwood has to fit. Home by mid-morning.' },
+    { t:'06:50', title:'Frontier 2135 \u00B7 MIA \u2192 DFW', where:'Miami International', cat:'flight',
+      note:'Carry-on sizer again, 35 lb. Whatever you bought in Wynwood has to fit.' },
   ]
 }
+];
+
+/* Packing, checked per day. */
+const PACKING = ['Phone + charger','Battery bank','Camera','Sunglasses','Wallet + IDs','Sunscreen','Deodorant / cologne','Room key + car key','Meds','Cash for valet'];
+
+/* Placeholders on purpose. Fill them in from your email. */
+const RESERVATIONS = [
+  { label:'Frontier 2676', detail:'DFW \u2192 MIA \u00B7 Thu 10:02 AM', conf:null },
+  { label:'Frontier 2135', detail:'MIA \u2192 DFW \u00B7 Mon 6:50 AM', conf:null },
+  { label:'SIXT \u2014 BMW X3', detail:'MIA Rental Car Center', conf:null },
+  { label:'Airbnb', detail:'225 N Miami Ave, Miami, FL 33128', conf:null },
+  { label:'BAYRIDE boat tour', detail:'Thu 7:00 PM \u00B7 booth behind Victoria\u2019s Secret', conf:null },
+  { label:'Patina Collective', detail:'Fri 3:00 PM \u00B7 Tamarac', conf:null },
+  { label:'Jai \u2014 arrival', detail:'FLL \u00B7 Thu ~2:30 PM', conf:null },
+];
+
+const CONTACTS = [
+  { label:'Emergency', v:'911', tel:'911' },
+  { label:'SIXT roadside', v:'Add number', tel:null },
+  { label:'AAA roadside', v:'800-222-4357', tel:'8002224357' },
+  { label:'Jai', v:'Add number', tel:null },
+  { label:'Airbnb host', v:'Add number', tel:null },
+  { label:'Non-emergency police', v:'305-579-6111', tel:'3055796111' },
 ];
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1430,11 +1589,13 @@ const Store = (() => {
   const fresh = () => ({
     schema: SCHEMA,
     itinerary: { done:{}, notes:{}, fav:{} },
+    packing: {}, returnList: {},
     expenses: [],
     journal: [],
     challenges: { done:{}, xp:0 },
     fuel: [], carSpots: [], parkingPin: null,
     prefs: { accent:'miami', lastTab:'dashboard' },
+    seeded: 0,
   });
 
   /* Future migrations live here: migrate[1] turns v1 into v2, etc. */
@@ -1446,6 +1607,14 @@ const Store = (() => {
     state = raw ? JSON.parse(raw) : fresh();
     while (state.schema < SCHEMA && migrations[state.schema]) {
       state = migrations[state.schema](state);
+    }
+    /* Seed the committed money once. Anything he's since edited or deleted
+       stays edited or deleted. */
+    if ((state.seeded || 0) < SEED_VERSION){
+      state.expenses = state.expenses || [];
+      const have = new Set(state.expenses.map(e => e.id));
+      SEED.forEach(x => { if (!have.has(x.id)) state.expenses.push({ ...x }); });
+      state.seeded = SEED_VERSION;
     }
   } catch (e) {
     console.warn('Store: unreadable, starting fresh.', e);
@@ -1577,29 +1746,35 @@ const Nav = {
 
 /* --- Money. All rollups derive from one array; nothing is stored twice. --- */
 const Money = {
+  /* Everything, prepaid included. The ledger runs on this. */
   all: () => Store.get('expenses', []),
 
-  prepaidTotal: () => BUDGET.prepaid.reduce((s,p) => s + p.amount, 0),
-  spent:        () => Money.all().reduce((s,e) => s + e.amount, 0),
-  remaining:    () => BUDGET.onGround - Money.spent(),
+  /* Only what you spend while you're there. The $600 meter runs on this. */
+  onGround: () => Money.all().filter(e => !e.prepaid),
+  prepaid:  () => Money.all().filter(e =>  e.prepaid),
+
+  confirmedTotal: () => Money.prepaid().reduce((s,e) => s + e.amount, 0),
+  prepaidTotal:   () => Money.confirmedTotal(),
+  spent:          () => Money.onGround().reduce((s,e) => s + e.amount, 0),
+  remaining:      () => BUDGET.onGround - Money.spent(),
 
   /* ISO date key, e.g. "2026-07-18" */
   key: d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,
   todayKey: () => Money.key(Time.now()),
   dayKey: day => `${TRIP.year}-${String(TRIP.month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,
 
-  spentOn: dateKey => Money.all().filter(e => e.date === dateKey).reduce((s,e) => s + e.amount, 0),
+  spentOn: dateKey => Money.onGround().filter(e => e.date === dateKey).reduce((s,e) => s + e.amount, 0),
 
   /* [{cat, amount}] descending, only non-zero */
   byCategory(){
     const m = new Map();
-    Money.all().forEach(e => m.set(e.cat, (m.get(e.cat) || 0) + e.amount));
+    Money.onGround().forEach(e => m.set(e.cat, (m.get(e.cat) || 0) + e.amount));
     return [...m].map(([cat,amount]) => ({ cat, amount })).sort((a,b) => b.amount - a.amount);
   },
 
   byCard(){
     const m = new Map();
-    Money.all().forEach(e => m.set(e.card, (m.get(e.card) || 0) + e.amount));
+    Money.onGround().forEach(e => m.set(e.card, (m.get(e.card) || 0) + e.amount));
     return [...m].map(([card,amount]) => ({ card, amount })).sort((a,b) => b.amount - a.amount);
   },
 
@@ -1636,14 +1811,16 @@ const Money = {
   },
   usd0: n => '$' + Math.round(n).toLocaleString('en-US'),
 
-  /* CSV includes prepaid rows so the export is the whole financial truth */
+  /* CSV carries the confirmed rows and the full split, so the export is the
+     whole financial truth rather than half of it. */
   csv(){
-    const rows = [['Date','Category','Card','Amount','Note','Type']];
-    BUDGET.prepaid.forEach(p =>
-      rows.push(['2026-07-09', 'Prepaid', 'Prepaid', p.amount.toFixed(2), `${p.label} — ${p.detail}`, 'PREPAID']));
-    Money.all()
-      .slice().sort((a,b) => a.date.localeCompare(b.date) || a.ts - b.ts)
-      .forEach(e => rows.push([e.date, CAT(e.cat).name, CARD(e.card).name, e.amount.toFixed(2), e.note || '', 'ON-GROUND']));
+    const rows = [['Date','Category','Card','Amount','Paid by','Split','My share','Jai share','Note','Type']];
+    Money.all().slice().sort((a,b) => a.date.localeCompare(b.date) || a.ts - b.ts).forEach(e => {
+      const sh = Ledger.shares(e);
+      rows.push([e.date, CAT(e.cat).name, CARD(e.card).name, e.amount.toFixed(2),
+                 TRAVELERS[e.payer || 'me'].name, Ledger.splitLabel(e),
+                 sh.me.toFixed(2), sh.jai.toFixed(2), e.note || '', e.prepaid ? 'PREPAID' : 'ON-GROUND']);
+    });
     return rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
   },
 
@@ -1655,6 +1832,78 @@ const Money = {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     Toast.show('CSV exported');
+  },
+};
+
+/* --- Ledger.
+   Two travellers, one pot. Every expense records who paid and who it was for;
+   the balance is derived, never stored, so it can't drift out of step.
+
+   split: 'mine' | 'jai' | 'equal' | 'custom'  (custom = myPct of the amount)
+   payer: 'me' | 'jai'
+   ------------------------------------------------------------------------- */
+const SPLITS = [
+  { id:'equal',  n:'Split equally', h:'50 / 50' },
+  { id:'mine',   n:'Just mine',     h:'Jai owes nothing' },
+  { id:'jai',    n:'Just Jai\u2019s',   h:'All his' },
+  { id:'custom', n:'Custom split',  h:'Set the share' },
+];
+
+const Ledger = {
+  /* All ledger arithmetic happens in integer cents. Halving $883.89 in floats
+     produces dust that shows up as a phantom penny in the settlement, and a
+     settlement that's off by a cent is a settlement you don't trust. */
+  cents: n => Math.round(n * 100),
+
+  /* What each person actually consumed. The odd cent goes to whoever paid. */
+  shares(e){
+    const c = Ledger.cents(e.amount);
+    const sp = e.split || 'equal';
+    let me;
+    if (sp === 'mine')        me = c;
+    else if (sp === 'jai')    me = 0;
+    else if (sp === 'custom') me = Math.round(c * ((e.myPct ?? 50) / 100));
+    else                      me = Math.round(c / 2);
+    return { me: me / 100, jai: (c - me) / 100 };
+  },
+
+  splitLabel(e){
+    const sp = e.split || 'equal';
+    if (sp === 'custom') return `Custom ${e.myPct ?? 50}/${100 - (e.myPct ?? 50)}`;
+    return (SPLITS.find(x => x.id === sp) || SPLITS[0]).n;
+  },
+
+  /* Positive → Jai owes Sahil. Negative → Sahil owes Jai. */
+  balance(){
+    const c = Money.all().reduce((n, e) => {
+      const sh = Ledger.shares(e);
+      return n + ((e.payer || 'me') === 'me' ? Ledger.cents(sh.jai) : -Ledger.cents(sh.me));
+    }, 0);
+    return c / 100;
+  },
+
+  /* What the trip costs each of you, regardless of who fronted it. */
+  totals(){
+    const t = Money.all().reduce((t, e) => {
+      const sh = Ledger.shares(e);
+      t.me  += Ledger.cents(sh.me);
+      t.jai += Ledger.cents(sh.jai);
+      const sp = e.split || 'equal';
+      if (sp === 'equal' || sp === 'custom') t.shared += Ledger.cents(e.amount);
+      if ((e.payer || 'me') === 'me') t.paidMe += Ledger.cents(e.amount);
+      else t.paidJai += Ledger.cents(e.amount);
+      return t;
+    }, { me:0, jai:0, shared:0, paidMe:0, paidJai:0 });
+    Object.keys(t).forEach(k => t[k] = t[k] / 100);
+    return t;
+  },
+
+  /* Committed + the on-ground budget = what this trip really costs you. */
+  projected(){
+    const pre = Money.prepaid().reduce((n,e) => n + Ledger.cents(Ledger.shares(e).me), 0);
+    const on  = Money.onGround().reduce((n,e) => n + Ledger.cents(Ledger.shares(e).me), 0);
+    const left = Math.max(0, Ledger.cents(BUDGET.onGround) - Ledger.cents(Money.spent()));
+    return { committed: pre/100, onGround: on/100, ceiling: (pre + on + left) / 100 };
   },
 };
 
@@ -2086,6 +2335,63 @@ const JOURNAL_PROMPTS = [
 /* ============================================================================
    LAYER 4 — COMPONENTS
    ========================================================================== */
+/* --- Offline.
+   The service worker is what turns "offline probably works because Safari
+   cached it" into "offline works because we said so". It needs a real origin;
+   on file:// there is nothing to register and we say so plainly. --- */
+const Offline = {
+  state: 'checking',
+  reg: null,
+
+  async init(){
+    if (location.protocol === 'file:'){ Offline.set('file'); return; }
+    if (!('serviceWorker' in navigator)){ Offline.set('unsupported'); return; }
+
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js', { scope:'./' });
+      Offline.reg = reg;
+      Offline.set(navigator.serviceWorker.controller ? 'ready' : 'installing');
+
+      /* A new index.html landed on the server while the old one is running. */
+      reg.addEventListener('updatefound', () => {
+        const sw = reg.installing;
+        sw?.addEventListener('statechange', () => {
+          if (sw.state === 'installed' && navigator.serviceWorker.controller) Offline.set('update');
+          else if (sw.state === 'activated') Offline.set('ready');
+        });
+      });
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => Offline.set('ready'));
+    } catch (_) {
+      Offline.set('failed');
+    }
+  },
+
+  set(s){
+    Offline.state = s;
+    if (App.tab === 'settings') App.render();
+  },
+
+  /* Apply the waiting worker, then reload into it. */
+  update(){
+    Offline.reg?.waiting?.postMessage('SKIP_WAITING');
+    Toast.show('Updating\u2026');
+    setTimeout(Safe.reload, 500);
+  },
+
+  label(){
+    return {
+      checking:    ['Checking\u2026',      false],
+      ready:       ['Ready',               false],
+      installing:  ['Caching\u2026',       false],
+      update:      ['Update available',    true ],
+      failed:      ['Failed',              false],
+      unsupported: ['Not supported',       false],
+      file:        ['Needs hosting',       false],
+    }[Offline.state] || ['\u2014', false];
+  },
+};
+
 /* Some contexts — sandboxed iframes, opaque origins, certain in-app browsers —
    throw SecurityError on history and location APIs. Losing the URL hash is
    cosmetic; taking the whole app down over it is not. */
@@ -2157,12 +2463,15 @@ const Compose = {
     const tdi = Time.tripDayIndex();
     const defaultDay = tdi >= 0 ? DAYS[tdi].day : TRIP.startDay;
     Compose.draft = existing
-      ? { ...existing, amountStr:existing.amount.toFixed(2), editing:existing.id }
-      : { amountStr:'', cat:'food', card:Money.suggestCard('food'), date:Money.dayKey(defaultDay), note:'', editing:null };
+      ? { ...existing, amountStr:Math.abs(existing.amount).toFixed(2), neg:existing.amount < 0, editing:existing.id,
+          payer:existing.payer || 'me', split:existing.split || 'equal', myPct:existing.myPct ?? 50,
+          prepaid:!!existing.prepaid, cardTouched:true }
+      : { amountStr:'', cat:'food', card:Money.suggestCard('food'), date:Money.dayKey(defaultDay), note:'',
+          payer:'me', split:'equal', myPct:50, neg:false, prepaid:false, editing:null };
     Sheet.open(Compose.html());
   },
 
-  get amount(){ return parseFloat(Compose.draft.amountStr) || 0; },
+  get amount(){ return (parseFloat(Compose.draft.amountStr) || 0) * (Compose.draft.neg ? -1 : 1); },
 
   /* Numpad. Two decimals max, one dot, sane leading zero. */
   press(k){
@@ -2192,8 +2501,9 @@ const Compose = {
   save(){
     const d = Compose.draft;
     const amount = Compose.amount;
-    if (amount <= 0) return;
-    const payload = { amount:+amount.toFixed(2), cat:d.cat, card:d.card, date:d.date, note:d.note.trim() };
+    if (amount === 0) return;
+    const payload = { amount:+amount.toFixed(2), cat:d.cat, card:d.card, date:d.date, note:d.note.trim(),
+                      payer:d.payer, split:d.split, myPct:d.myPct, prepaid:d.prepaid };
     if (d.editing){ Money.update(d.editing, payload); Toast.show('Updated'); }
     else { Money.add(payload); haptic(14); Toast.show(`${Money.usd(amount)} · ${CAT(d.cat).name}`); }
     Sheet.close();
@@ -2216,10 +2526,16 @@ const Compose = {
       <div class="sheet-hd">
         <button data-sheetclose>Cancel</button>
         <h2>${d.editing ? 'Edit expense' : 'New expense'}</h2>
-        <button class="prime" data-save ${Compose.amount <= 0 ? 'disabled' : ''}>Save</button>
+        <button class="prime" data-save ${Compose.amount === 0 ? 'disabled' : ''}>Save</button>
       </div>
 
-      <div class="amt-display num ${!d.amountStr ? 'zero' : ''}">$${amt}</div>
+      <div class="amt-display num ${!d.amountStr ? 'zero' : ''}" style="${d.neg?'color:var(--aqua)':''}">${d.neg?'\u2212':''}$${amt}</div>
+      <div style="display:flex;gap:8px;padding:10px 20px 0">
+        <button class="spb" data-neg aria-pressed="${d.neg}" style="flex:1;text-align:center">
+          ${d.neg ? 'Refund \u00B7 money back' : 'Charge'}</button>
+        <button class="spb" data-prepaid aria-pressed="${d.prepaid}" style="flex:1;text-align:center">
+          ${d.prepaid ? 'Prepaid \u00B7 off the meter' : 'On the ground'}</button>
+      </div>
 
       <div class="sect">
         <div class="lb">Category</div>
@@ -2239,6 +2555,28 @@ const Compose = {
       </div>
 
       <div class="sect">
+        <div class="lb">Who paid</div>
+        <div class="payer">
+          <button data-payer="me" aria-pressed="${d.payer==='me'}">Me</button>
+          <button data-payer="jai" aria-pressed="${d.payer==='jai'}">Jai</button>
+        </div>
+      </div>
+
+      <div class="sect">
+        <div class="lb">Split</div>
+        <div class="splitpick">${SPLITS.map(x => `
+          <button class="spb" data-split="${x.id}" aria-pressed="${d.split===x.id}">
+            ${x.n}<i>${x.h}</i></button>`).join('')}</div>
+        ${d.split === 'custom' ? `<div style="margin-top:11px">
+          <input class="note" type="range" min="0" max="100" step="5" value="${d.myPct}" data-mypct
+                 style="padding:0;accent-color:var(--accent);background:none;border:0">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px">
+            <span class="num">You ${d.myPct}% \u00B7 ${Money.usd(Compose.amount * d.myPct/100)}</span>
+            <span class="num">Jai ${100-d.myPct}% \u00B7 ${Money.usd(Compose.amount * (100-d.myPct)/100)}</span>
+          </div></div>` : ''}
+      </div>
+
+      <div class="sect">
         <div class="lb">Day</div>
         <div class="daypick">${DAYS.map(x => {
           const k = Money.dayKey(x.day);
@@ -2255,8 +2593,8 @@ const Compose = {
       <div class="numpad">${keys.map(k => `
         <button class="key ${k === 'del' ? 'sm' : ''}" data-key="${k}">${k === 'del' ? '\u232B' : k}</button>`).join('')}</div>
 
-      <button class="save" data-save ${Compose.amount <= 0 ? 'disabled' : ''}>
-        ${d.editing ? 'Save changes' : `Add ${Money.usd(Compose.amount)}`}
+      <button class="save" data-save ${Compose.amount === 0 ? 'disabled' : ''}>
+        ${d.editing ? 'Save changes' : (d.neg ? `Log a ${Money.usd(Math.abs(Compose.amount))} refund` : `Add ${Money.usd(Compose.amount)}`)}
       </button>
       ${d.editing ? `<button class="danger" data-delete>Delete expense</button>` : ''}
     `;
@@ -2836,6 +3174,7 @@ itinerary(){
     const nav = s.nav
       ? `<div class="actions">
            <button class="btn" data-nav="${esc(s.nav)}">${ICONS.nav} Navigate</button>
+           <button class="btn ghost" data-copy="${esc(s.nav)}" aria-label="Copy address">\u29C9</button>
            <button class="btn ghost" data-navapple="${esc(s.nav)}" aria-label="Open in Apple Maps">${ICONS.apple}</button>
          </div>`
       : '';
@@ -2882,10 +3221,26 @@ itinerary(){
     </div>`;
   }).join('');
 
+  /* --- the fit, and the bag --- */
+  const packDone = Store.get(`packing.${d.day}`, {});
+  const packN = PACKING.filter((_,i) => packDone[i]).length;
+  const fit = `<div class="fitcard">
+      <div class="l">What you\u2019re wearing</div>
+      <div class="fitlist">${d.outfit.fit.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      ${d.outfit.note ? `<div class="fn">${esc(d.outfit.note)}</div>` : ''}
+    </div>
+    <div class="fitcard">
+      <div class="l">Before you walk out \u00B7 <span class="num">${packN}/${PACKING.length}</span></div>
+      <div class="pack">${PACKING.map((x,i) => `
+        <button class="pk ${packDone[i]?'on':''}" data-pack="${d.day}|${i}">
+          <span class="b">${ICONS.check}</span><span>${esc(x)}</span></button>`).join('')}</div>
+    </div>`;
+
   return `${head}${pulse}
     <div class="days" role="tablist">${pills}</div>
     <div class="day-title">${esc(d.title)}</div>
     <div class="day-meta">${MONTHS[TRIP.month]} ${d.day} · ${esc(d.sub)}</div>
+    ${fit}
     <div class="spine">${spine}</div>
     <div class="day-foot">
       <div>
@@ -3157,14 +3512,54 @@ money(){
     </div>`;
   }
 
-  /* --- prepaid: a fact, not a decision --- */
+  /* --- committed money: real rows, tappable, but out of the on-ground meter --- */
+  const pre = Money.prepaid().slice().sort((a,b) => a.ts - b.ts);
+  const preTot = Money.confirmedTotal();
+  const myPre = pre.reduce((n,e) => n + Ledger.shares(e).me, 0);
   const prepaid = `<div class="panel">
-    <h4>Prepaid <span class="hint">already gone · not counted above</span></h4>
-    ${BUDGET.prepaid.map(p => `<div class="prepaid-row">
-      <div><div>${esc(p.label)}</div><div class="d">${esc(p.detail)}</div></div>
-      <div class="a num">${Money.usd(p.amount)}</div>
+    <h4>Committed \u00B7 already paid <span class="hint">not in the ${Money.usd0(BUDGET.onGround)} above</span></h4>
+    ${pre.map(e => `<button class="exp" data-exp="${e.id}" style="margin:0 0 7px;width:100%">
+      <span class="ic" style="background:${CAT(e.cat).c}1F">${CAT(e.cat).e}</span>
+      <span class="mid">
+        <span class="t">${esc(e.note || CAT(e.cat).name)}</span>
+        <span class="s">${TRAVELERS[e.payer||'me'].short} paid \u00B7 ${Ledger.splitLabel(e)}</span>
+      </span>
+      <span class="a num" style="${e.amount < 0 ? 'color:var(--aqua)' : ''}">${e.amount < 0 ? '\u2212' : ''}${Money.usd(Math.abs(e.amount))}</span>
+    </button>`).join('')}
+    <div class="prepaid-tot"><span>Out of pocket</span><span class="num">${Money.usd(preTot)}</span></div>
+    <div class="prepaid-tot" style="border:0;padding-top:6px;margin-top:0">
+      <span style="color:var(--muted);font-weight:500">Your share of it</span>
+      <span class="num" style="color:var(--aqua)">${Money.usd(myPre)}</span></div>
+  </div>
+
+  <div class="panel">
+    <h4>Still open <span class="hint">${BUDGET.pending.length} unknown</span></h4>
+    ${BUDGET.pending.map(x => `<div class="pend">
+      <div><div>${esc(x.label)}</div><div class="d">${esc(x.detail)}</div></div>
+      <span class="s ${x.status}">${x.status === 'needed' ? 'Amount needed' : x.status === 'confirm' ? 'Confirm' : 'Estimated'}</span>
     </div>`).join('')}
-    <div class="prepaid-tot"><span>Total prepaid</span><span class="num">${Money.usd(Money.prepaidTotal())}</span></div>
+    <div class="flagline" style="margin-top:13px">Nothing here is a guess. Give me a number and it becomes a row above.</div>
+  </div>`;
+
+  /* --- who owes whom --- */
+  const bal = Ledger.balance();
+  const lt = Ledger.totals();
+  const settle = `<div class="settle">
+    <div class="l">Settlement</div>
+    <div class="v num ${bal > 0 ? 'owed' : bal < 0 ? 'owe' : ''}">${Money.usd(Math.abs(bal))}</div>
+    <div class="w">${bal === 0 ? 'Square. Nobody owes anybody.'
+      : bal > 0 ? '<b style="color:var(--sand)">Jai owes you</b>'
+                : '<b style="color:var(--sand)">You owe Jai</b>'}</div>
+    <div class="split">
+      <div><div class="n num">${Money.usd(lt.me)}</div><div class="t">Your share</div></div>
+      <div><div class="n num">${Money.usd(lt.jai)}</div><div class="t">Jai\u2019s share</div></div>
+      <div><div class="n num">${Money.usd(lt.shared)}</div><div class="t">Shared pot</div></div>
+    </div>
+    <div class="flagline" style="margin-top:14px;text-align:left">
+      Your trip lands at <b class="num" style="color:#fff">${Money.usd(Ledger.projected().ceiling)}</b>
+      \u2014 ${Money.usd(Ledger.projected().committed)} already committed, plus what\u2019s left of the
+      ${Money.usd0(BUDGET.onGround)}. Tap any row to change who paid.
+    </div>
   </div>`;
 
   /* --- donut by category --- */
@@ -3235,14 +3630,14 @@ money(){
 
   /* --- history, newest day first --- */
   const q = Views.moneyQuery.trim().toLowerCase();
-  const list = Money.all().filter(e => !q ||
+  const list = Money.onGround().filter(e => !q ||
     (e.note||'').toLowerCase().includes(q) ||
     CAT(e.cat).name.toLowerCase().includes(q) ||
     CARD(e.card).name.toLowerCase().includes(q) ||
     String(e.amount).includes(q));
 
   let history;
-  if (!Money.all().length){
+  if (!Money.onGround().length){
     history = `<div class="empty"><b>Nothing spent yet.</b>
       Tap the + and log the first coffee. Everything here stays on this phone.</div>`;
   } else if (!list.length){
@@ -3270,10 +3665,10 @@ money(){
     }).join('');
   }
 
-  return `${hero}${todayChip}${donut}${bars}${cardPanel}${prepaid}
+  return `${hero}${todayChip}${settle}${donut}${bars}${cardPanel}${prepaid}
     <div class="search"><input type="search" data-msearch placeholder="Search expenses" value="${esc(Views.moneyQuery)}"></div>
     ${history}
-    ${Money.all().length ? `<button class="txtbtn" data-csv>Export CSV</button>` : ''}
+    <button class="txtbtn" data-csv>Export CSV</button>
     <button class="fab" data-addexp aria-label="Add expense">+</button>`;
 },
 /* ------------------------------------------------------------------ JOURNAL */
@@ -3448,10 +3843,11 @@ settings(){
   const standalone = window.navigator.standalone === true ||
                      window.matchMedia?.('(display-mode: standalone)').matches;
   const retN = Return.count();
+  const off = Offline.label();
 
   const howto = standalone
-    ? `<div class="installed">You're running from the Home Screen. No Safari chrome, no address bar,
-        and everything below works with the phone in airplane mode.</div>`
+    ? `<div class="installed" style="margin-top:14px">You're running from the Home Screen.
+        No Safari chrome, no address bar, and everything works with the phone in airplane mode.</div>`
     : `<div class="howto">
         <div class="step"><span class="n">1</span><span class="s">Tap the <b>Share</b> button \u2014 the square with the arrow, bottom center of Safari.</span></div>
         <div class="step"><span class="n">2</span><span class="s">Scroll down and tap <b>Add to Home Screen</b>.</span></div>
@@ -3466,6 +3862,44 @@ settings(){
       <div class="rows"><div class="accents">${ACCENTS.map(a =>
         `<button class="acc" data-accent="${a.id}" aria-pressed="${acc===a.id}"
                  style="background:${a.hex}" aria-label="${a.name}"></button>`).join('')}</div></div>
+    </div>
+
+    <div class="group">
+      <div class="gl">Reservations</div>
+      <div class="rows">
+        ${RESERVATIONS.map(r => `<div class="row">
+          <span class="e">\u{1F4CB}</span>
+          <span class="t">${esc(r.label)}<i>${esc(r.detail)}</i></span>
+          <span class="v">${r.conf ? esc(r.conf) : '<span class="s needed" style="font-size:8.5px">Add conf #</span>'}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="gl">Emergency</div>
+      <div class="rows">
+        ${CONTACTS.map(c => `<${c.tel ? 'a href="tel:'+c.tel+'"' : 'div'} class="row" style="text-decoration:none;color:inherit">
+          <span class="e">${c.tel ? '\u{1F4DE}' : '\u2795'}</span>
+          <span class="t">${esc(c.label)}</span>
+          <span class="v" style="${c.tel?'color:var(--aqua)':''}">${esc(c.v)}</span>
+        </${c.tel ? 'a' : 'div'}>`).join('')}
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="gl">Key routes</div>
+      <div class="rows">
+        ${[['MIA \u2192 SIXT','SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142'],
+           ['SIXT \u2192 FLL arrivals','Fort Lauderdale-Hollywood International Airport Arrivals, 100 Terminal Dr, Fort Lauderdale, FL 33315'],
+           ['FLL \u2192 the Airbnb','225 N Miami Ave, Miami, FL 33128'],
+           ['Airbnb \u2192 Bayside','Bayside Marketplace, 401 Biscayne Blvd, Miami, FL 33132'],
+           ['Bayside \u2192 Brickell City Centre','Brickell City Centre, 701 S Miami Ave, Miami, FL 33131'],
+           ['\u2192 back to the Airbnb','225 N Miami Ave, Miami, FL 33128'],
+           ['Airbnb \u2192 SIXT return','SIXT Rent a Car, 3900 NW 25th St, Miami, FL 33142']
+          ].map(([n,a]) => `<button class="row" data-nav="${esc(a)}">
+            <span class="e">\u{1F9ED}</span><span class="t">${n}</span><span class="chev">\u203A</span>
+          </button>`).join('')}
+      </div>
     </div>
 
     <div class="group">
@@ -3507,15 +3941,33 @@ settings(){
 
     <div class="group">
       <div class="gl">Home screen</div>
-      <div class="rows">${howto}</div>
+      <div class="rows">
+        <button class="row" ${off[1] ? 'data-swupdate' : ''}>
+          <span class="e">${off[1] ? '\uD83D\uDD04' : Offline.state === 'ready' ? '\u2705' : '\u2699\uFE0F'}</span>
+          <span class="t">Offline cache<i>${
+            Offline.state === 'ready'    ? 'The app is stored on this phone. Airplane mode works.' :
+            Offline.state === 'update'   ? 'A newer version is on the server. Tap to install it.' :
+            Offline.state === 'file'     ? 'Opened from a file. Host it and this turns on.' :
+            Offline.state === 'failed'   ? 'Registration failed. Reload once over HTTPS.' :
+            Offline.state === 'unsupported' ? 'This browser has no service worker.' :
+                                           'Downloading the app into local storage\u2026'
+          }</i></span>
+          <span class="v" style="${off[1] ? 'color:var(--accent);font-weight:600' : ''}">${off[0]}</span>
+        </button>
+        ${howto}
+      </div>
     </div>
 
     <div class="group">
       <div class="gl">About this trip</div>
       <div class="rows">
+        <div class="row"><span class="e">\u{1F465}</span><span class="t">Travellers</span><span class="v">Sahil \u00B7 Jai</span></div>
+        <div class="row"><span class="e">\u{1F91D}</span><span class="t">Settlement</span><span class="v num" style="color:${Ledger.balance()>0?'var(--aqua)':Ledger.balance()<0?'var(--sunset)':'var(--muted)'}">${
+          Ledger.balance() === 0 ? 'Square' : (Ledger.balance() > 0 ? 'Jai owes ' : 'You owe ') + Money.usd(Math.abs(Ledger.balance()))}</span></div>
         <div class="row"><span class="e">\uD83D\uDCCD</span><span class="t">Places visited</span><span class="v num">${t.places}</span></div>
         <div class="row"><span class="e">\uD83D\uDCB3</span><span class="t">Spent on the ground</span><span class="v num">${Money.usd(t.spent)}</span></div>
-        <div class="row"><span class="e">\uD83E\uDDFE</span><span class="t">Prepaid</span><span class="v num">${Money.usd(t.prepaid)}</span></div>
+        <div class="row"><span class="e">\uD83E\uDDFE</span><span class="t">Confirmed paid</span><span class="v num">${Money.usd(t.prepaid)}</span></div>
+        <div class="row"><span class="e">\u2753</span><span class="t">Open money questions</span><span class="v num">${BUDGET.pending.length}</span></div>
         <div class="row"><span class="e">\uD83D\uDCD6</span><span class="t">Memories \u00B7 photos</span><span class="v num">${t.memories} \u00B7 ${t.photos}</span></div>
         <div class="row"><span class="e">\uD83C\uDFCE\uFE0F</span><span class="t">Cars spotted</span><span class="v num">${t.cars}</span></div>
         <div class="row"><span class="e">\u26FD</span><span class="t">Fuel logged</span><span class="v num">${t.fuel ? t.fuel.toFixed(1)+' gal' : '\u2014'}</span></div>
@@ -3573,6 +4025,10 @@ const App = {
     /* Find out now whether we can store photos, so the composer can be honest
        about it rather than failing when he taps + with a memory half-written. */
     Photos.check();
+
+    /* Register the service worker. Everything above already works without it;
+       this only guarantees the app opens with no signal. */
+    Offline.init();
 
     /* Coming back from the lock screen shouldn't show a stale "now" */
     document.addEventListener('visibilitychange', () => {
@@ -3638,6 +4094,27 @@ const App = {
     document.body.addEventListener('click', e => {
       const tab = e.target.closest('[data-tab]');
       if (tab){ haptic(); App.go(tab.dataset.tab); return; }
+
+      const pk = e.target.closest('[data-pack]');
+      if (pk){
+        const [day, i] = pk.dataset.pack.split('|');
+        Store.set(`packing.${day}.${i}`, !Store.get(`packing.${day}.${i}`));
+        pk.classList.toggle('on'); haptic(6);
+        const c = pk.closest('.fitcard').querySelector('.num');
+        if (c){ const dn = Store.get(`packing.${day}`, {});
+          c.textContent = `${PACKING.filter((_,n)=>dn[n]).length}/${PACKING.length}`; }
+        return;
+      }
+
+      const cp = e.target.closest('[data-copy]');
+      if (cp){
+        haptic(10);
+        const txt = cp.dataset.copy;
+        (navigator.clipboard?.writeText(txt) || Promise.reject())
+          .then(() => Toast.show('Address copied'))
+          .catch(() => Toast.show(txt));
+        return;
+      }
 
       const pill = e.target.closest('[data-day]');
       if (pill){ haptic(); Views.itineraryDay = +pill.dataset.day; App.render(); return; }
@@ -3744,6 +4221,7 @@ const App = {
       const ret = e.target.closest('[data-ret]');
       if (ret){ ReturnSheet.toggle(+ret.dataset.ret); return; }
 
+      if (e.target.closest('[data-swupdate]')){ haptic(12); Offline.update(); return; }
       if (e.target.closest('[data-recapcard]')){ haptic(12); Recap.card(); return; }
       if (e.target.closest('[data-backup]')){ haptic(); Backup.export(); return; }
       if (e.target.closest('[data-restore]')){ haptic(); document.getElementById('restore-input')?.click(); return; }
@@ -3821,6 +4299,15 @@ const App = {
       const dateBtn = e.target.closest('[data-date]');
       if (dateBtn){ haptic(); Compose.set('date', dateBtn.dataset.date); return; }
 
+      if (e.target.closest('[data-neg]')){ haptic(); Compose.set('neg', !Compose.draft.neg); return; }
+      if (e.target.closest('[data-prepaid]')){ haptic(); Compose.set('prepaid', !Compose.draft.prepaid); return; }
+
+      const payerBtn = e.target.closest('[data-payer]');
+      if (payerBtn){ haptic(); Compose.set('payer', payerBtn.dataset.payer); return; }
+
+      const splitBtn = e.target.closest('[data-split]');
+      if (splitBtn){ haptic(); Compose.set('split', splitBtn.dataset.split); return; }
+
       if (e.target.closest('[data-save]')){ Compose.save(); return; }
       if (e.target.closest('[data-delete]')){ haptic(18); Compose.destroy(); return; }
       if (e.target.closest('[data-addexp]')){ haptic(10); Compose.start(); return; }
@@ -3848,6 +4335,9 @@ const App = {
     document.body.addEventListener('input', e => {
       const ne = e.target.closest('[data-note-exp]');
       if (ne && Compose.draft) Compose.draft.note = ne.value;
+
+      const pct = e.target.closest('[data-mypct]');
+      if (pct && Compose.draft){ Compose.draft.myPct = +pct.value; Compose.repaint(); }
 
       const fg = e.target.closest('[data-fuelgal]');
       if (fg && FuelSheet.draft) FuelSheet.draft.gallons = fg.value;
